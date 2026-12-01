@@ -43,13 +43,44 @@ export function HeroSection() {
               </Link>
             </div>
 
-            <p className="font-mono-code mt-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-muted)]">
-              <span className="text-[var(--ink)]">Amara Thuridha</span>
-              <span aria-hidden="true">·</span>
-              <span className="text-[var(--cobalt)]">NIM 20260804032</span>
-              <span aria-hidden="true">·</span>
-              <span>Universitas Esa Unggul</span>
-            </p>
+            <a
+              href="https://athuridha.space/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Buka profil Amara Thuridha di athuridha.space"
+              className="group mt-6 inline-flex min-h-[58px] items-center gap-3.5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 shadow-sm transition-all hover:border-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]/40"
+            >
+              <span className="font-display inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--cobalt)] text-sm font-extrabold tracking-tight text-[var(--cobalt-ink)] shadow-sm transition-transform group-hover:scale-105">
+                AT
+              </span>
+              <span className="flex flex-col text-left">
+                <span className="flex items-center gap-1.5">
+                  <span className="font-display text-sm font-bold text-[var(--ink)] group-hover:text-[var(--cobalt)] sm:text-base">
+                    Amara Thuridha
+                  </span>
+                  <span className="font-mono-code rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent)]">
+                    athuridha.space
+                  </span>
+                </span>
+                <span className="font-mono-code text-[11px] font-medium text-[var(--ink-muted)]">
+                  NIM 20260804032 · Universitas Esa Unggul
+                </span>
+              </span>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="ml-1 shrink-0 text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--cobalt)]"
+              >
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
           </motion.div>
 
           <div className="lg:col-span-7 lg:-mr-6">

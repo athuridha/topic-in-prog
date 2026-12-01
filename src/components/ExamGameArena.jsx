@@ -402,7 +402,16 @@ export function ExamGameArena() {
               Peringkat {summary.grade.rank}: {summary.grade.label}
             </h2>
             <p className="font-mono-code mt-2 text-xs font-semibold text-[var(--ink-muted)]">
-              Peserta: Amara Thuridha · NIM 20260804032 · Universitas Esa Unggul
+              Peserta:{" "}
+              <a
+                href="https://athuridha.space/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-[var(--cobalt)] hover:underline"
+              >
+                Amara Thuridha
+              </a>{" "}
+              · NIM 20260804032 · Universitas Esa Unggul
             </p>
           </div>
 

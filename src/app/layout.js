@@ -32,7 +32,7 @@ export const metadata = {
   },
   description:
     "Media belajar interaktif Bahasa Indonesia bergaya edukasi isometrik dengan halaman simulasi terpisah untuk Array, Linked List, Stack, Queue, Tree, dan Graph. Oleh Amara Thuridha (NIM 20260804032), Universitas Esa Unggul.",
-  authors: [{ name: "Amara Thuridha" }],
+  authors: [{ name: "Amara Thuridha", url: "https://athuridha.space/" }],
 };
 
 // Set data-theme before hydration so light/dark preference paints without flash.

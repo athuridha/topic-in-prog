@@ -24,9 +24,27 @@ export function Footer() {
           <p className="mt-1 text-sm text-[var(--ink-muted)]">
             Media belajar interaktif Bahasa Indonesia untuk enam struktur data dan perbandingannya.
           </p>
-          <p className="font-mono-code mt-2.5 text-xs font-semibold text-[var(--ink)]">
-            <span className="text-[var(--cobalt)]">Amara Thuridha</span> · NIM 20260804032 · Universitas Esa Unggul
-          </p>
+          <a
+            href="https://athuridha.space/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group mt-3 inline-flex min-h-[48px] items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]/40"
+          >
+            <span className="font-display inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--cobalt)] text-xs font-extrabold text-[var(--cobalt-ink)]">
+              AT
+            </span>
+            <span className="flex flex-col leading-tight">
+              <span className="text-xs font-bold text-[var(--ink)] group-hover:text-[var(--cobalt)] sm:text-sm">
+                Amara Thuridha{" "}
+                <span className="font-mono-code text-[11px] font-semibold text-[var(--accent)]">
+                  (athuridha.space)
+                </span>
+              </span>
+              <span className="font-mono-code mt-0.5 text-[11px] text-[var(--ink-muted)]">
+                NIM 20260804032 · Universitas Esa Unggul
+              </span>
+            </span>
+          </a>
         </div>
 
         <nav aria-label="Navigasi bawah" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
