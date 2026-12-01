@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { PlayIcon, StructureIcon } from "@/components/Icons";
+import { StructureConceptAnimation } from "@/components/StructureConceptAnimation";
 import { getAdjacentStructures, getStructureById } from "@/data/structures";
 import { OPERASI, PROFIL_TAHAP } from "@/data/comparison";
 
@@ -80,8 +81,11 @@ export function StructureExplanationPage({ structureId }) {
           </div>
         </motion.div>
 
-        {/* Bagian 1: Pengertian & Konsep Utama */}
-        <section
+        {/* Bagian 1: Pengertian & Konsep Utama (Full Animasi) */}
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3, delay: 0.05 }}
           aria-labelledby={`konsep-${item.id}`}
           className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-sm sm:p-7"
         >
@@ -98,6 +102,8 @@ export function StructureExplanationPage({ structureId }) {
           </div>
 
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">{item.summary}</p>
+
+          <StructureConceptAnimation structureId={item.id} />
 
           {item.facts ? (
             <dl className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -164,11 +170,15 @@ export function StructureExplanationPage({ structureId }) {
               <strong className="font-semibold text-[var(--ink)]">{item.examples}</strong>
             </p>
           ) : null}
-        </section>
+        </motion.section>
 
         {/* Bagian 2: Operasi Utama */}
         {item.operations ? (
-          <section
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.3 }}
             aria-labelledby={`operasi-${item.id}`}
             className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-sm sm:p-7"
           >
@@ -191,12 +201,16 @@ export function StructureExplanationPage({ structureId }) {
                 </div>
               ))}
             </div>
-          </section>
+          </motion.section>
         ) : null}
 
         {/* Bagian 3: Berapa Tahap & Mengapa (Contoh N = 8) */}
         {tahapProfil ? (
-          <section
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.3 }}
             aria-labelledby={`tahap-${item.id}`}
             className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-sm sm:p-7"
           >
@@ -231,11 +245,17 @@ export function StructureExplanationPage({ structureId }) {
                 );
               })}
             </div>
-          </section>
+          </motion.section>
         ) : null}
 
         {/* Banner Ajakan ke Halaman Simulasi */}
-        <section className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border-2 border-[var(--cobalt)] bg-[var(--cobalt-soft)]/50 p-6 sm:flex-row sm:items-center">
+        <motion.section
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.3 }}
+          className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border-2 border-[var(--cobalt)] bg-[var(--cobalt-soft)]/50 p-6 sm:flex-row sm:items-center"
+        >
           <div>
             <p className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
               Tahap Berikutnya
@@ -254,7 +274,7 @@ export function StructureExplanationPage({ structureId }) {
             <PlayIcon size={14} />
             <span>Mulai Simulasi {item.name}</span>
           </Link>
-        </section>
+        </motion.section>
 
         {/* Pager Antar Materi */}
         <nav
