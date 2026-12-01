@@ -1,17 +1,11 @@
-import { FundamentalsSection } from "@/components/FundamentalsSection";
-import { StructuresOverview } from "@/components/StructuresOverview";
+import { MateriHubExperience } from "@/components/MateriHubExperience";
 
 export const metadata = {
-  title: "Pengantar & Daftar Materi",
+  title: "Pusat Materi Struktur Data",
   description:
-    "Penjelasan dasar struktur data (Linear vs Non-Linear, glosarium istilah) dan ringkasan lengkap Array, Linked List, Stack, Queue, Tree, serta Graph.",
+    "Pratinjau animasi interaktif, filter kategori, panduan memilih struktur data, serta glosarium interaktif untuk Array, Linked List, Stack, Queue, Tree, dan Graph.",
 };
 
 export default function MateriHubPage() {
-  return (
-    <>
-      <FundamentalsSection />
-      <StructuresOverview />
-    </>
-  );
+  return <MateriHubExperience />;
 }

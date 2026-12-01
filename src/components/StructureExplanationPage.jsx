@@ -104,50 +104,6 @@ export function StructureExplanationPage({ structureId }) {
 
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">{item.summary}</p>
 
-          {item.whyExists ? (
-            <div className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface-muted)]/70 p-4 sm:p-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono-code rounded-md bg-[var(--cobalt-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--cobalt)]">
-                  WHY
-                </span>
-                <p className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-[var(--cobalt)]">
-                  Kenapa Sih Pakai {item.name}?
-                </p>
-              </div>
-              <h3 className="font-display mt-2 text-base font-bold text-[var(--ink)] sm:text-lg">
-                {item.whyTitle}
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
-                {item.whyExists}
-              </p>
-
-              {item.whyProblem || item.whenToUse ? (
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {item.whyProblem ? (
-                    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3.5">
-                      <p className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-[var(--accent)]">
-                        Kalau Tidak Pakai Ini
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
-                        {item.whyProblem}
-                      </p>
-                    </div>
-                  ) : null}
-                  {item.whenToUse ? (
-                    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-3.5">
-                      <p className="font-mono-code text-[11px] font-bold uppercase tracking-wider text-[var(--cobalt)]">
-                        Kapan Dipakai
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-[var(--ink)] sm:text-sm">
-                        {item.whenToUse}
-                      </p>
-                    </div>
-                  ) : null}
-                </div>
-              ) : null}
-            </div>
-          ) : null}
-
           <StructureConceptAnimation structureId={item.id} />
 
           {item.facts ? (
@@ -217,7 +173,57 @@ export function StructureExplanationPage({ structureId }) {
           ) : null}
         </motion.section>
 
-        {/* Bagian 2: Operasi Utama */}
+        {/* Bagian 2: Alasan Penggunaan */}
+        {item.whyExists ? (
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.3 }}
+            aria-labelledby={`kenapa-${item.id}`}
+            className="mt-6 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-sm sm:p-7"
+          >
+            <p className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              Kenapa Pakai {item.name}?
+            </p>
+            <h2
+              id={`kenapa-${item.id}`}
+              className="font-display mt-1 text-xl font-bold text-[var(--ink)] sm:text-2xl"
+            >
+              {item.whyTitle}
+            </h2>
+            <p className="mt-2 text-base leading-relaxed text-[var(--ink-muted)]">
+              {item.whyExists}
+            </p>
+
+            {item.whyProblem || item.whenToUse ? (
+              <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+                {item.whyProblem ? (
+                  <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-muted)]/60 p-4">
+                    <h3 className="font-mono-code text-xs font-bold text-[var(--accent)]">
+                      Kalau Tidak Pakai {item.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
+                      {item.whyProblem}
+                    </p>
+                  </div>
+                ) : null}
+                {item.whenToUse ? (
+                  <div className="rounded-xl border border-[var(--line)] bg-[var(--surface-muted)]/60 p-4">
+                    <h3 className="font-mono-code text-xs font-bold text-[var(--cobalt)]">
+                      Kapan Sebaiknya Dipakai
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
+                      {item.whenToUse}
+                    </p>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </motion.section>
+        ) : null}
+
+        {/* Bagian 3: Operasi Utama */}
         {item.operations ? (
           <motion.section
             initial={{ opacity: 0, y: 12 }}
