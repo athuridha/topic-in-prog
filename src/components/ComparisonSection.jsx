@@ -54,49 +54,61 @@ const COMPARISON_ROWS = [
     id: "array",
     name: "Array",
     href: "/array",
-    accessSteps: "Get a[i]: 1 tahap O(1) | Search nilai: 1..N tahap O(n)",
-    modifySteps: "Set a[i]: 1 tahap O(1) | Sisip/Hapus geser: 1..N tahap O(n)",
-    whyPick: "Dipilih saat ukuran data tetap dan program sering membaca atau menimpa indeks [i] secara instan.",
+    add: "O(1) di akhir (jika ada slot)",
+    insert: "O(n) geser kanan",
+    del: "O(n) geser kiri",
+    search: "O(n) nilai / O(1) indeks",
+    whyPick: "Menyimpan banyak data sejenis dengan akses indeks [i] instan.",
   },
   {
     id: "linked-list",
     name: "Linked List",
     href: "/linked-list",
-    accessSteps: "1 sampai N tahap telusur dari HEAD",
-    modifySteps: "1 tahap di HEAD (atau 1 hingga N ke posisi target, tanpa geser)",
-    whyPick: "Dipilih saat jumlah data sering berubah dan sering menyisip atau menghapus di awal tanpa menggeser isi.",
+    add: "O(1) di HEAD / TAIL",
+    insert: "O(n) cari posisi, ubah pointer O(1)",
+    del: "O(1) di HEAD / O(n) cari nilai",
+    search: "O(n) telusur dari HEAD",
+    whyPick: "Ukuran dinamis dan tambah/hapus awal tanpa menggeser blok memori.",
   },
   {
     id: "stack",
     name: "Stack",
     href: "/stack",
-    accessSteps: "1 tahap untuk melihat TOP saja",
-    modifySteps: "1 tahap (Push masuk TOP, Pop keluar TOP)",
-    whyPick: "Dipilih untuk fitur Undo, tumpukan pemanggilan fungsi, dan pencatatan langkah DFS karena aturan LIFO.",
+    add: "O(1) Push di TOP",
+    insert: "O(n) harus Pop dulu",
+    del: "O(1) Pop dari TOP",
+    search: "O(n) Pop satu per satu",
+    whyPick: "Menjamin aksi paling baru diproses duluan (LIFO, Undo, Call Stack).",
   },
   {
     id: "queue",
     name: "Queue",
     href: "/queue",
-    accessSteps: "1 tahap untuk melihat FRONT saja",
-    modifySteps: "1 tahap (Enqueue di REAR, Dequeue di FRONT)",
-    whyPick: "Dipilih untuk antrean layanan, printer, dan traversal BFS agar data yang datang duluan selalu keluar duluan.",
+    add: "O(1) Enqueue di REAR",
+    insert: "O(n) tidak boleh menyelak",
+    del: "O(1) Dequeue dari FRONT",
+    search: "O(n) cek dari FRONT",
+    whyPick: "Menjaga keadilan urutan pelayanan pertama datang pertama keluar (FIFO).",
   },
   {
     id: "tree",
     name: "Tree",
     href: "/tree",
-    accessSteps: "Sekitar setinggi pohon (h tahap di BST/AVL)",
-    modifySteps: "Setara tinggi pohon h untuk cari tempat lalu pasang/seimbangkan",
-    whyPick: "Dipilih saat data punya tingkatan (Root ke Leaf) atau perlu pencarian cepat lewat pemangkasan cabang.",
+    add: "O(log n) pada BST/AVL",
+    insert: "O(log n) cari cabang lalu pasang",
+    del: "O(log n) hapus & sambung cabang",
+    search: "O(log n) pangkas setengah cabang",
+    whyPick: "Mewakili hierarki bertingkat dan mempercepat pencarian data terurut.",
   },
   {
     id: "graph",
     name: "Graph",
     href: "/graph",
-    accessSteps: "Hingga V + E tahap lewat DFS atau BFS",
-    modifySteps: "1 tahap menambah simpul atau menghubungkan edge antar simpul",
-    whyPick: "Dipilih saat hubungan antar data bebas dan bercabang silang, seperti peta rute kota dan jaringan sosial.",
+    add: "O(1) tambah vertex/edge",
+    insert: "O(1) sambungkan edge baru",
+    del: "O(V + E) lepas vertex & edge",
+    search: "O(V + E) lewat DFS / BFS",
+    whyPick: "Memodelkan jaringan bebas bercabang silang seperti peta rute kota.",
   },
 ];
 
@@ -200,27 +212,33 @@ export function ComparisonSection({ variant = "full" }) {
         {!isTeaser ? (
           <div className="mt-10 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-sm sm:p-6">
             <h3 className="font-display text-xl font-bold text-[var(--ink)] sm:text-2xl">
-              Ringkasan Tahap &amp; Alasan Memilih (N = Jumlah Data)
+              Tabel Komparasi Lengkap: Add, Insert, Delete, Search &amp; Why
             </h3>
             <p className="mt-1 text-sm text-[var(--ink-muted)]">
-              Klik nama struktur pada kolom pertama untuk membuka simulasinya secara langsung.
+              Klik nama struktur pada kolom pertama untuk membuka halaman penjelasan dan simulasinya.
             </p>
 
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[680px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[820px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b-2 border-[var(--line)] text-xs uppercase tracking-wider text-[var(--ink-muted)]">
                     <th scope="col" className="font-mono-code py-3 pr-4 font-semibold">
                       Struktur
                     </th>
                     <th scope="col" className="font-mono-code py-3 pr-4 font-semibold">
-                      Tahap Akses / Cari
+                      Add
                     </th>
                     <th scope="col" className="font-mono-code py-3 pr-4 font-semibold">
-                      Tahap Tambah / Hapus
+                      Insert
+                    </th>
+                    <th scope="col" className="font-mono-code py-3 pr-4 font-semibold">
+                      Delete
+                    </th>
+                    <th scope="col" className="font-mono-code py-3 pr-4 font-semibold">
+                      Search
                     </th>
                     <th scope="col" className="font-mono-code py-3 font-semibold">
-                      Mengapa Dipilih (Why)
+                      Why (Kenapa Harus Ada)
                     </th>
                   </tr>
                 </thead>
@@ -236,11 +254,21 @@ export function ComparisonSection({ variant = "full" }) {
                           <span>{row.name}</span>
                         </Link>
                       </td>
-                      <td className="py-3.5 pr-4 font-medium text-[var(--ink)]">
-                        {row.accessSteps}
+                      <td className="font-mono-code py-3.5 pr-4 text-xs font-medium text-[var(--ink)]">
+                        {row.add}
                       </td>
-                      <td className="py-3.5 pr-4 text-[var(--ink)]">{row.modifySteps}</td>
-                      <td className="py-3.5 text-[var(--ink-muted)]">{row.whyPick}</td>
+                      <td className="font-mono-code py-3.5 pr-4 text-xs text-[var(--ink)]">
+                        {row.insert}
+                      </td>
+                      <td className="font-mono-code py-3.5 pr-4 text-xs text-[var(--ink)]">
+                        {row.del}
+                      </td>
+                      <td className="font-mono-code py-3.5 pr-4 text-xs font-medium text-[var(--ink)]">
+                        {row.search}
+                      </td>
+                      <td className="py-3.5 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                        {row.whyPick}
+                      </td>
                     </tr>
                   ))}
                 </tbody>

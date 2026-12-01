@@ -60,6 +60,9 @@ export function StructuresOverview() {
               <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                 {arrayItem.summary}
               </p>
+              <p className="mt-2 text-xs font-semibold text-[var(--accent)]">
+                WHY: {arrayItem.whyTitle}
+              </p>
 
               <dl className="mt-5 grid grid-cols-1 gap-2.5 border-t border-[var(--line)] pt-4">
                 {arrayItem.facts.map((f) => (
@@ -115,6 +118,9 @@ export function StructuresOverview() {
               </h3>
               <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
                 {linkedListItem.summary}
+              </p>
+              <p className="mt-2 text-xs font-semibold text-[var(--accent)]">
+                WHY: {linkedListItem.whyTitle}
               </p>
 
               <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[var(--line)] pt-5 sm:grid-cols-3">
@@ -186,6 +192,9 @@ export function StructuresOverview() {
                   <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                     {item.summary}
                   </p>
+                  <p className="mt-2 text-xs font-semibold text-[var(--accent)]">
+                    WHY: {item.whyTitle}
+                  </p>
                   <ul className="mt-4 space-y-1.5 text-sm text-[var(--ink)]">
                     {item.operations.map((op) => (
                       <li key={op.title}>
@@ -242,6 +251,9 @@ export function StructuresOverview() {
 
                 <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                   {item.summary}
+                </p>
+                <p className="mt-2 text-xs font-semibold text-[var(--accent)]">
+                  WHY: {item.whyTitle}
                 </p>
                 <p className="mt-3 text-sm text-[var(--ink-muted)]">
                   Contoh: {item.examples}

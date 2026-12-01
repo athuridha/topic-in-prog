@@ -85,32 +85,66 @@ function StepBar({ tone, name, data }) {
 export function ComparisonPicker() {
   const [a, setA] = useState("array");
   const [b, setB] = useState("linked-list");
+  const [opFilter, setOpFilter] = useState("all");
 
   const nameA = nameOf(a);
   const nameB = nameOf(b);
 
-  const rows = OPERASI.map((op) => {
+  const allRows = OPERASI.map((op) => {
     const da = PROFIL_TAHAP[a][op.id];
     const db = PROFIL_TAHAP[b][op.id];
     const winner = da.steps === db.steps ? null : da.steps < db.steps ? "a" : "b";
     return { op, da, db, winner };
   });
 
-  const winsA = rows.filter((r) => r.winner === "a").length;
-  const winsB = rows.filter((r) => r.winner === "b").length;
-  const ties = rows.length - winsA - winsB;
+  const rows = opFilter === "all" ? allRows : allRows.filter((r) => r.op.id === opFilter);
+
+  const winsA = allRows.filter((r) => r.winner === "a").length;
+  const winsB = allRows.filter((r) => r.winner === "b").length;
+  const ties = allRows.length - winsA - winsB;
 
   return (
     <section
       aria-labelledby="judul-pembanding"
       className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 shadow-sm sm:p-7"
     >
-      <h2 id="judul-pembanding" className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
-        Bandingkan Dua Struktur
-      </h2>
-      <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
-        Pilih dua struktur data. Contoh memakai {CONTOH_N} data dan menghitung tahap terburuk.
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h2 id="judul-pembanding" className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
+            Komparasi Dua Struktur (Add, Insert, Delete, Search)
+          </h2>
+          <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
+            Pilih dua struktur data dan filter operasi untuk melihat perbandingan tahap (contoh {CONTOH_N} data) beserta alasannya.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter operasi komparasi">
+          {[
+            { id: "all", label: "Semua (4)" },
+            { id: "add", label: "Add" },
+            { id: "insert", label: "Insert" },
+            { id: "delete", label: "Delete" },
+            { id: "search", label: "Search" },
+          ].map((item) => {
+            const active = opFilter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setOpFilter(item.id)}
+                className={`font-mono-code inline-flex min-h-[40px] items-center rounded-full border px-3.5 text-xs font-bold transition-colors ${
+                  active
+                    ? "border-[var(--cobalt)] bg-[var(--cobalt)] text-[var(--cobalt-ink)]"
+                    : "border-[var(--line)] bg-[var(--surface-muted)] text-[var(--ink)] hover:border-[var(--cobalt)]"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <StructurePicker label="Struktur A" tone="a" value={a} blocked={b} onChange={setA} />

@@ -71,6 +71,7 @@ export function Header() {
   const isHome = pathname === "/";
   const isMateri = ENAM_STRUKTUR.some((item) => isMateriRoute(pathname, item));
   const isCompare = pathname === "/perbandingan";
+  const isUjian = pathname === "/ujian";
 
   useEffect(() => {
     setMenuOpen(false);
@@ -238,7 +239,16 @@ export function Header() {
             className={`${linkBase} ${linkTone(isCompare)}`}
           >
             <NavPill active={isCompare} pillId={pillId} />
-            <span className="relative z-10">Perbandingan</span>
+            <span className="relative z-10">Komparasi</span>
+          </Link>
+
+          <Link
+            href="/ujian"
+            aria-current={isUjian ? "page" : undefined}
+            className={`${linkBase} ${linkTone(isUjian)}`}
+          >
+            <NavPill active={isUjian} pillId={pillId} />
+            <span className="relative z-10">Ujian</span>
           </Link>
         </nav>
 
@@ -278,10 +288,11 @@ export function Header() {
             className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[var(--line)] bg-[var(--surface)] px-4 pb-5 pt-3 lg:hidden"
           >
             <nav aria-label="Navigasi seluler" className="mx-auto max-w-6xl">
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-3 gap-2">
                 {[
                   { label: "Beranda", href: "/", active: isHome },
-                  { label: "Perbandingan", href: "/perbandingan", active: isCompare },
+                  { label: "Komparasi", href: "/perbandingan", active: isCompare },
+                  { label: "Ujian", href: "/ujian", active: isUjian },
                 ].map((item) => (
                   <Link
                     key={item.href}

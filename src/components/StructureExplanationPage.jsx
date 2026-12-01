@@ -104,6 +104,31 @@ export function StructureExplanationPage({ structureId }) {
 
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">{item.summary}</p>
 
+          {item.whyExists ? (
+            <div className="mt-4 rounded-2xl border-l-4 border-[var(--accent)] bg-[var(--accent-soft)]/70 p-4 sm:p-5">
+              <p className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+                WHY · Kenapa Sih Pakai {item.name}?
+              </p>
+              <h3 className="font-display mt-1 text-base font-bold text-[var(--ink)] sm:text-lg">
+                {item.whyTitle}
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink)]">
+                {item.whyExists}
+              </p>
+              {item.whyProblem ? (
+                <p className="mt-2 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                  <strong className="text-[var(--ink)]">Kalau tidak pakai ini:</strong>{" "}
+                  {item.whyProblem}
+                </p>
+              ) : null}
+              {item.whenToUse ? (
+                <p className="mt-1.5 text-xs font-semibold text-[var(--cobalt)] sm:text-sm">
+                  Kapan dipakai? {item.whenToUse}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+
           <StructureConceptAnimation structureId={item.id} />
 
           {item.facts ? (

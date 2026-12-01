@@ -9,7 +9,8 @@ const FOOTER_LINKS = [
   { label: "Queue", href: "/queue" },
   { label: "Tree", href: "/tree" },
   { label: "Graph", href: "/graph" },
-  { label: "Perbandingan", href: "/perbandingan" },
+  { label: "Komparasi", href: "/perbandingan" },
+  { label: "Ujian Game", href: "/ujian" },
 ];
 
 export function Footer() {

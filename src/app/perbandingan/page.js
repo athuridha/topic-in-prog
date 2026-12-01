@@ -4,9 +4,9 @@ import { ComparisonPicker } from "@/components/ComparisonPicker";
 import { ComparisonSection } from "@/components/ComparisonSection";
 
 export const metadata = {
-  title: "Perbandingan Struktur Data",
+  title: "Komparasi Struktur Data (Add, Insert, Delete, Search)",
   description:
-    "Simulasi adu kecepatan dan perbandingan Array, Linked List, Stack, Queue, Tree, serta Graph lengkap dengan jumlah tahap dan penjelasannya.",
+    "Menu komparasi lengkap dan simulasi adu kecepatan Array, Linked List, Stack, Queue, Tree, serta Graph untuk operasi Add, Insert, Delete, dan Search.",
 };
 
 export default function PerbandinganPage() {
@@ -15,14 +15,14 @@ export default function PerbandinganPage() {
       <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl">
           <p className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-            Analisis &amp; Simulasi Perbandingan
+            Menu Komparasi · Add, Insert, Delete, Search
           </p>
           <h1 className="font-display mt-2 text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-5xl">
-            Perbandingan Keenam Struktur Data
+            Komparasi Keenam Struktur Data
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-            Jalankan simulasi perbandingan bersebelahan untuk melihat struktur mana yang selesai
-            lebih cepat, berapa tahapnya, dan mengapa demikian.
+            Bandingkan performa operasi Add, Insert, Delete, dan Search antar struktur data secara
+            interaktif, lengkap dengan simulasi adu tahap dan alasan WHY masing-masing struktur ada.
           </p>
         </div>
 
