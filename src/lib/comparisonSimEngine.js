@@ -1,12 +1,12 @@
 export const SIM_SCENARIOS = [
   {
     id: "akses-array-ll",
-    label: "Array vs Linked List (Baca Posisi)",
-    shortTitle: "Baca Indeks Tertentu",
+    label: "Array vs Linked List (Get / Set Posisi)",
+    shortTitle: "Akses / Ubah Indeks Tertentu",
     targets: [
-      { id: "2", label: "Indeks [2] (23)", value: 2 },
-      { id: "4", label: "Indeks [4] (47)", value: 4 },
-      { id: "5", label: "Indeks [5] (52)", value: 5 },
+      { id: "2", label: "Indeks [2] (8)", value: 2 },
+      { id: "4", label: "Indeks [4] (63)", value: 4 },
+      { id: "5", label: "Indeks [5] (19)", value: 5 },
     ],
     defaultTarget: "4",
   },
@@ -53,7 +53,7 @@ export const SIM_SCENARIOS = [
   },
 ];
 
-const ARRAY_LL_DATA = [8, 15, 23, 31, 47, 52];
+const ARRAY_LL_DATA = [14, 29, 8, 41, 63, 19];
 const BST_DATA = [20, 30, 40, 50, 60, 70, 80];
 
 export function buildComparisonRace(scenarioId, targetKey) {

@@ -20,10 +20,10 @@ function useLoopTick(length, active) {
 
 function ArrayConceptAnim({ active }) {
   const frames = [
-    { items: [8, 15, 23, 31, 47], focus: 0, badge: "Indeks [0] awal", caption: "Array menaruh 5 data berjejer mulai dari indeks [0]." },
-    { items: [8, 15, 23, 31, 47], focus: 3, badge: "Baca A[3] = 31 (1 tahap!)", caption: "Random access langsung melompat ke indeks [3] dalam 1 langkah." },
-    { items: [8, 15, 23, 31, 47], focus: 4, badge: "Baca A[4] = 47 (1 tahap!)", caption: "Di posisi mana saja, pembacaan lewat indeks selalu 1 tahap." },
-    { items: [8, 99, 15, 23, 31], focus: 1, badge: "Sisip 99 di [1] (geser kanan)", caption: "Menyisip di tengah menggeser elemen di kanan satu per satu." },
+    { items: [14, 29, 8, 41, 63], focus: 0, badge: "Array 5 slot [0..4]", caption: "Data tersimpan berurutan dengan indeks tetap mulai dari [0]." },
+    { items: [14, 29, 8, 41, 63], focus: 3, badge: "Get A[3] = 41 (1 tahap O(1))", caption: "Alamat langsung dihitung dari indeks [3], tidak perlu cek [0..2]." },
+    { items: [14, 29, 55, 41, 63], focus: 2, badge: "Set A[2] = 55 (1 tahap O(1))", caption: "Mengganti nilai di indeks [2] cukup 1 tahap tanpa menggeser elemen lain." },
+    { items: [14, 99, 29, 55, 41], focus: 1, badge: "Sisip 99 di [1] (geser O(n))", caption: "Menyelipkan data baru di tengah menggeser elemen di kanan satu per satu." },
   ];
   const tick = useLoopTick(frames.length, active);
   const f = frames[tick];

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { PlayIcon, StructureIcon } from "@/components/Icons";
 import { StructureConceptAnimation } from "@/components/StructureConceptAnimation";
+import { RealLifeSimulation } from "@/components/RealLifeSimulation";
 import { getAdjacentStructures, getStructureById } from "@/data/structures";
 import { OPERASI, PROFIL_TAHAP } from "@/data/comparison";
 
@@ -233,8 +234,8 @@ export function StructureExplanationPage({ structureId }) {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-bold text-[var(--ink)]">{op.label}</span>
-                      <span className="font-mono-code rounded-full bg-[var(--cobalt-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--cobalt)]">
-                        {detail.steps} tahap
+                      <span className="font-mono-code shrink-0 rounded-full bg-[var(--cobalt-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--cobalt)]">
+                        {detail.steps} tahap ({detail.bigO})
                       </span>
                     </div>
                     <p className="mt-2 text-xs font-semibold text-[var(--accent)]">{detail.how}</p>
@@ -247,6 +248,9 @@ export function StructureExplanationPage({ structureId }) {
             </div>
           </motion.section>
         ) : null}
+
+        {/* Simulasi Interaktif Kehidupan Sehari-hari */}
+        <RealLifeSimulation structureId={item.id} />
 
         {/* Banner Ajakan ke Halaman Simulasi */}
         <motion.section

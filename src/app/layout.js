@@ -31,7 +31,8 @@ export const metadata = {
     template: "%s | Struktur Data",
   },
   description:
-    "Media belajar interaktif Bahasa Indonesia bergaya edukasi isometrik dengan halaman simulasi terpisah untuk Array, Linked List, Stack, Queue, Tree, dan Graph.",
+    "Media belajar interaktif Bahasa Indonesia bergaya edukasi isometrik dengan halaman simulasi terpisah untuk Array, Linked List, Stack, Queue, Tree, dan Graph. Oleh Amara Thuridha (NIM 20260804032), Universitas Esa Unggul.",
+  authors: [{ name: "Amara Thuridha" }],
 };
 
 // Set data-theme before hydration so light/dark preference paints without flash.

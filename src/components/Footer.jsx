@@ -23,6 +23,9 @@ export function Footer() {
           <p className="mt-1 text-sm text-[var(--ink-muted)]">
             Media belajar interaktif Bahasa Indonesia untuk enam struktur data dan perbandingannya.
           </p>
+          <p className="font-mono-code mt-2.5 text-xs font-semibold text-[var(--ink)]">
+            <span className="text-[var(--cobalt)]">Amara Thuridha</span> · NIM 20260804032 · Universitas Esa Unggul
+          </p>
         </div>
 
         <nav aria-label="Navigasi bawah" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">

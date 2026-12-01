@@ -65,7 +65,9 @@ function StepBar({ tone, name, data }) {
     <div>
       <div className="flex items-baseline justify-between gap-3 text-xs">
         <span className={`font-bold ${TONE[tone].text}`}>{name}</span>
-        <span className="font-mono-code font-bold text-[var(--ink)]">{data.steps} tahap</span>
+        <span className="font-mono-code font-bold text-[var(--ink)]">
+          {data.steps} tahap ({data.bigO})
+        </span>
       </div>
       <div className="mt-1 h-2.5 overflow-hidden rounded-full bg-[var(--surface-muted)]">
         <motion.div

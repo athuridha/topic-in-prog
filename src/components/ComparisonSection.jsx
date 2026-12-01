@@ -7,9 +7,11 @@ import { StructureIcon } from "@/components/Icons";
 const HEAD_TO_HEAD = [
   {
     pair: "Array vs Linked List",
-    kesimpulan: "Array lebih cepat membaca indeks, Linked List lebih mudah menyisip di awal atau tengah.",
-    tahap: "Baca data ke-5 -> Array: 1 tahap langsung | Linked List: 5 tahap telusur dari HEAD.",
-    why: "Array menaruh kotak berjejer rapat sehingga alamat indeks langsung dihitung. Linked List menyebar node di memori sehingga program harus mengikuti rantai NEXT, tetapi cukup memutus 1 pointer saat menyisip.",
+    kesimpulan:
+      "Array lebih cepat untuk baca atau ubah posisi [i] (O(1)), Linked List lebih cepat untuk sisip/hapus di awal (O(1)).",
+    tahap:
+      "Get / Set posisi ke-5 -> Array: 1 tahap O(1) | Linked List: 5 tahap O(n). Cari nilai tanpa indeks -> Keduanya 1..N tahap O(n).",
+    why: "Array menghitung alamat memori langsung lewat indeks (awal + i x ukuran), namun sisip/hapus tengah harus menggeser elemen (O(n)). Linked List mengikuti rantai NEXT satu per satu untuk membaca indeks, tetapi cukup memutus 1 pointer di HEAD untuk sisip awal.",
     links: [
       { label: "Uji Array", href: "/array/simulasi" },
       { label: "Uji Linked List", href: "/linked-list/simulasi" },
@@ -52,9 +54,9 @@ const COMPARISON_ROWS = [
     id: "array",
     name: "Array",
     href: "/array",
-    accessSteps: "1 tahap lewat indeks [i]",
-    modifySteps: "1 sampai N tahap (menggeser elemen)",
-    whyPick: "Dipilih saat ukuran data tetap dan program paling sering membaca posisi tertentu secara instan.",
+    accessSteps: "Get a[i]: 1 tahap O(1) | Search nilai: 1..N tahap O(n)",
+    modifySteps: "Set a[i]: 1 tahap O(1) | Sisip/Hapus geser: 1..N tahap O(n)",
+    whyPick: "Dipilih saat ukuran data tetap dan program sering membaca atau menimpa indeks [i] secara instan.",
   },
   {
     id: "linked-list",

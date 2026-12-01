@@ -36,18 +36,20 @@ export function HeroSection() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href={INTRO_MATERI.primaryCta.href}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] shadow-sm transition-colors hover:opacity-90"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-7 py-3 text-sm font-bold text-[var(--accent-ink)] shadow-sm transition-colors hover:opacity-90"
               >
                 <PlayIcon size={14} />
                 <span>{INTRO_MATERI.primaryCta.label}</span>
               </Link>
-              <Link
-                href={INTRO_MATERI.secondaryCta.href}
-                className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-[var(--cobalt)] bg-[var(--surface)] px-6 py-3 text-sm font-bold text-[var(--cobalt)] transition-colors hover:bg-[var(--cobalt-soft)]"
-              >
-                {INTRO_MATERI.secondaryCta.label}
-              </Link>
             </div>
+
+            <p className="font-mono-code mt-6 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)] px-3.5 py-2 text-xs font-semibold text-[var(--ink-muted)]">
+              <span className="text-[var(--ink)]">Amara Thuridha</span>
+              <span aria-hidden="true">·</span>
+              <span className="text-[var(--cobalt)]">NIM 20260804032</span>
+              <span aria-hidden="true">·</span>
+              <span>Universitas Esa Unggul</span>
+            </p>
           </motion.div>
 
           <div className="lg:col-span-7 lg:-mr-6">

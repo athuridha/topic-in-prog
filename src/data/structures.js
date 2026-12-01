@@ -8,10 +8,6 @@ export const INTRO_MATERI = {
     label: "Mulai dari 01 Array",
     href: "/array",
   },
-  secondaryCta: {
-    label: "Coba Linked List",
-    href: "/linked-list",
-  },
 };
 
 export const ENAM_STRUKTUR = [
@@ -25,29 +21,30 @@ export const ENAM_STRUKTUR = [
     shortRule: "Indeks dimulai dari 0, ukuran tetap, random access",
     tagline: "Koleksi elemen bertipe sama dengan akses indeks langsung",
     summary:
-      "Array adalah koleksi elemen bertipe sama yang disimpan berurutan di memori dan diakses lewat indeks mulai dari 0. Ukurannya tetap (fixed), dan pembacaan elemen berlangsung cepat melalui random access langsung ke nomor indeksnya.",
+      "Array adalah kumpulan data sejenis yang disimpan berurutan (contiguous) di memori dengan ukuran tetap dan nomor posisi bernama indeks (mulai 0). Karena letaknya berjejer, alamat elemen ke-i langsung dihitung lewat rumus (alamat awal + i x ukuran), sehingga Set a[i] dan Get a[i] instan 1 tahap O(1), sedangkan Search nilai serta Sisip/Hapus di tengah butuh O(n).",
     facts: [
-      { label: "Indeks Awal", value: "Dimulai dari 0" },
-      { label: "Ukuran", value: "Tetap (Fixed)" },
-      { label: "Pola Akses", value: "Random access via indeks" },
+      { label: "Indeks & Ukuran", value: "Mulai dari 0, ukuran tetap" },
+      { label: "Set & Get a[i]", value: "O(1) - 1 tahap hitung alamat" },
+      { label: "Search & Sisip/Hapus", value: "O(n) - cek/geser elemen lain" },
     ],
     operations: [
       {
-        title: "Insert (Awal, Tengah, Akhir)",
+        title: "Set & Get a[i] (O(1))",
         detail:
-          "Menyisipkan elemen pada indeks pilihan dengan menggeser elemen di kanan satu posisi ke kanan.",
+          "Menimpa atau membaca nilai langsung pada indeks [i] hanya dalam 1 langkah tanpa membuka slot lain.",
       },
       {
-        title: "Search / Read by Index",
+        title: "Search Nilai (O(n))",
         detail:
-          "Membaca nilai secara langsung (random access) hanya dengan menunjuk indeksnya.",
+          "Jika indeks belum diketahui, program memeriksa kotak dari indeks [0] satu per satu hingga nilai ketemu.",
       },
       {
-        title: "Remove by Index",
+        title: "Sisip & Hapus Tengah (O(n))",
         detail:
-          "Menghapus elemen pada indeks tertentu lalu menggeser elemen setelahnya ke kiri menutup celah.",
+          "Menyelipkan data baru (tanpa menimpa) atau menutup celah hapus mengharuskan elemen lain digeser.",
       },
     ],
+    examples: "Daftar nilai satu kelas, piksel pada gambar, dan papan catur.",
   },
   {
     id: "linked-list",

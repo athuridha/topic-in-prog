@@ -2,7 +2,7 @@
 
 import { useCallback, useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { PlusIcon, SearchIcon, TrashIcon } from "@/components/Icons";
+import { PlusIcon, ResetIcon, SearchIcon, TrashIcon } from "@/components/Icons";
 import { SimulatorShell } from "@/components/SimulatorShell";
 import {
   ARRAY_ALGO_STEPS,
@@ -10,6 +10,8 @@ import {
   buildArrayInsertSteps,
   buildArrayReadSteps,
   buildArrayRemoveSteps,
+  buildArraySearchSteps,
+  buildArraySetSteps,
   createArrayFromValues,
   createInitialArray,
 } from "@/lib/arrayEngine";
@@ -17,8 +19,8 @@ import { parseCustomNumberList } from "@/lib/parseCustomNumbers";
 import { useStepPlayback } from "@/lib/useStepPlayback";
 
 const TABS = [
-  { id: "insert", label: "Sisip", icon: <PlusIcon size={15} /> },
-  { id: "read", label: "Baca Indeks", icon: <SearchIcon size={15} /> },
+  { id: "classic", label: "Set / Get / Search", icon: <SearchIcon size={15} /> },
+  { id: "insert", label: "Sisip (Geser)", icon: <PlusIcon size={15} /> },
   { id: "remove", label: "Hapus Indeks", icon: <TrashIcon size={15} /> },
 ];
 
@@ -28,12 +30,17 @@ export function ArraySimulator() {
   const customInputId = useId();
 
   const [items, setItems] = useState(() => createInitialArray());
-  const [activeTab, setActiveTab] = useState("insert");
-  const [valueInput, setValueInput] = useState("99");
-  const [indexInput, setIndexInput] = useState("0");
-  const [customDataInput, setCustomDataInput] = useState("14, 29, 8, 41, 63");
+  const [activeTab, setActiveTab] = useState("classic");
+  const [valueInput, setValueInput] = useState("55");
+  const [indexInput, setIndexInput] = useState("2");
+  const [customDataInput, setCustomDataInput] = useState("14, 29, 8, 41, 63, 19, 52, 7");
   const [lastAccessed, setLastAccessed] = useState(null);
   const [validationError, setValidationError] = useState("");
+  const [historyLog, setHistoryLog] = useState([]);
+
+  const pushLog = (entry) => {
+    setHistoryLog((prev) => [entry, ...prev].slice(0, 5));
+  };
 
   const handleCommitStep = useCallback((step) => {
     if (step?.items) setItems(step.items);
@@ -45,6 +52,26 @@ export function ArraySimulator() {
   const playback = useStepPlayback({ onCommitStep: handleCommitStep });
   const displayedItems = playback.currentStep ? playback.currentStep.items : items;
 
+  const parseIndex = () => {
+    const trimmed = indexInput.trim();
+    const parsedIdx = Number(trimmed);
+    if (!trimmed || !Number.isInteger(parsedIdx)) {
+      setValidationError("Masukkan nomor indeks berupa bilangan bulat (0 sampai 7).");
+      return null;
+    }
+    return parsedIdx;
+  };
+
+  const parseValue = () => {
+    const trimmedVal = valueInput.trim();
+    const parsedVal = Number(trimmedVal);
+    if (!trimmedVal || !Number.isInteger(parsedVal) || parsedVal < -999 || parsedVal > 9999) {
+      setValidationError("Nilai elemen harus bilangan bulat antara -999 hingga 9999.");
+      return null;
+    }
+    return parsedVal;
+  };
+
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
     setValidationError("");
@@ -52,7 +79,7 @@ export function ArraySimulator() {
     if (tabId === "insert") {
       setIndexInput(String(Math.min(items.length, ARRAY_CAPACITY - 1)));
     } else {
-      setIndexInput(items.length > 0 ? "2" : "0");
+      setIndexInput(items.length > 2 ? "2" : "0");
     }
   };
 
@@ -60,9 +87,11 @@ export function ArraySimulator() {
     playback.clearRun();
     setValidationError("");
     setItems(createInitialArray());
-    setCustomDataInput("14, 29, 8, 41, 63");
+    setCustomDataInput("14, 29, 8, 41, 63, 19, 52, 7");
     setLastAccessed(null);
-    setIndexInput("0");
+    setIndexInput("2");
+    setValueInput("55");
+    setHistoryLog([]);
   };
 
   const handleApplyCustomData = (event) => {
@@ -79,34 +108,80 @@ export function ArraySimulator() {
     setValidationError("");
     setItems(createArrayFromValues(res.values));
     setLastAccessed(null);
+    pushLog(`Terapkan data kustom (${res.values.length} elemen)`);
   };
 
-  const handleSubmit = (event) => {
+  const handleRunSet = () => {
+    const idx = parseIndex();
+    if (idx === null) return;
+    const val = parseValue();
+    if (val === null) return;
+    setValidationError("");
+    const steps = buildArraySetSteps(items, val, idx);
+    playback.startRun(steps);
+    pushLog(`Set a[${idx}] = ${val}`);
+  };
+
+  const handleRunGet = () => {
+    const idx = parseIndex();
+    if (idx === null) return;
+    setValidationError("");
+    playback.startRun(buildArrayReadSteps(items, idx));
+    pushLog(`Get a[${idx}]`);
+  };
+
+  const handleRunSearch = () => {
+    const val = parseValue();
+    if (val === null) return;
+    setValidationError("");
+    playback.startRun(buildArraySearchSteps(items, val));
+    pushLog(`Search nilai ${val}`);
+  };
+
+  const handleRandomize = () => {
+    playback.clearRun();
+    setValidationError("");
+    const nextVals = Array.from(
+      { length: Math.max(items.length, ARRAY_CAPACITY) },
+      () => Math.floor(Math.random() * 50) + 1
+    );
+    const created = createArrayFromValues(nextVals);
+    setItems(created);
+    setCustomDataInput(nextVals.join(", "));
+    setLastAccessed(null);
+    pushLog("Acak isi seluruh slot Array");
+  };
+
+  const handleFreeTailSlot = () => {
+    if (items.length === 0) return;
+    playback.clearRun();
+    const updated = items.slice(0, -1);
+    setItems(updated);
+    setIndexInput("0");
+    pushLog(`Kosongkan slot akhir [${items.length - 1}] untuk sisip`);
+  };
+
+  const handleFormSubmit = (event) => {
     event.preventDefault();
-    const parsedIdx = Number(indexInput.trim());
-    if (!indexInput.trim() || !Number.isInteger(parsedIdx)) {
-      setValidationError("Masukkan nomor indeks berupa bilangan bulat (misal 0, 2, atau 9).");
+    if (activeTab === "classic") {
+      handleRunSet();
       return;
     }
+    const parsedIdx = parseIndex();
+    if (parsedIdx === null) return;
 
     if (activeTab === "insert") {
-      const trimmedVal = valueInput.trim();
-      const parsedVal = Number(trimmedVal);
-      if (!trimmedVal || !Number.isInteger(parsedVal) || parsedVal < -999 || parsedVal > 9999) {
-        setValidationError("Nilai elemen harus bilangan bulat antara -999 hingga 9999.");
-        return;
-      }
+      const parsedVal = parseValue();
+      if (parsedVal === null) return;
       setValidationError("");
       playback.startRun(buildArrayInsertSteps(items, parsedVal, parsedIdx));
+      pushLog(`Sisip ${parsedVal} di [${parsedIdx}]`);
       return;
     }
 
     setValidationError("");
-    if (activeTab === "read") {
-      playback.startRun(buildArrayReadSteps(items, parsedIdx));
-    } else {
-      playback.startRun(buildArrayRemoveSteps(items, parsedIdx));
-    }
+    playback.startRun(buildArrayRemoveSteps(items, parsedIdx));
+    pushLog(`Hapus indeks [${parsedIdx}]`);
   };
 
   const slots = Array.from({ length: ARRAY_CAPACITY }, (_, idx) => ({
@@ -134,7 +209,7 @@ export function ArraySimulator() {
             setCustomDataInput(e.target.value);
             if (validationError) setValidationError("");
           }}
-          placeholder="Contoh: 10, 20, 30, 40"
+          placeholder="Contoh: 14, 29, 8, 41, 63, 19, 52, 7"
           className="font-mono-code mt-1.5 min-h-[44px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg)] px-3.5 py-2 text-sm text-[var(--ink)]"
         />
       </div>
@@ -160,80 +235,124 @@ export function ArraySimulator() {
   ];
 
   const controls = (
-    <form onSubmit={handleSubmit} className="flex flex-wrap items-end gap-3">
-      {activeTab === "insert" ? (
+    <form onSubmit={handleFormSubmit} className="space-y-3">
+      <div className="flex flex-wrap items-end gap-3">
         <div className="w-32 sm:w-36">
-          <label htmlFor={valInputId} className="block text-xs font-semibold text-[var(--ink)]">
-            Nilai Baru
+          <label htmlFor={idxInputId} className="block text-xs font-semibold text-[var(--ink)]">
+            Indeks (0..{ARRAY_CAPACITY - 1})
           </label>
           <input
-            id={valInputId}
+            id={idxInputId}
             type="number"
             inputMode="numeric"
-            value={valueInput}
+            value={indexInput}
             onChange={(e) => {
-              setValueInput(e.target.value);
+              setIndexInput(e.target.value);
               if (validationError) setValidationError("");
             }}
-            placeholder="99"
             className="font-mono-code mt-1 min-h-[44px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-base font-semibold text-[var(--ink)]"
           />
         </div>
-      ) : null}
 
-      <div className="w-36 sm:w-44">
-        <label htmlFor={idxInputId} className="block text-xs font-semibold text-[var(--ink)]">
-          Indeks (atau klik kotak)
-        </label>
-        <input
-          id={idxInputId}
-          type="number"
-          inputMode="numeric"
-          value={indexInput}
-          onChange={(e) => {
-            setIndexInput(e.target.value);
-            if (validationError) setValidationError("");
-          }}
-          className="font-mono-code mt-1 min-h-[44px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-base font-semibold text-[var(--ink)]"
-        />
+        {activeTab === "classic" || activeTab === "insert" ? (
+          <div className="w-32 sm:w-36">
+            <label htmlFor={valInputId} className="block text-xs font-semibold text-[var(--ink)]">
+              {activeTab === "classic" ? "Nilai (Set / Search)" : "Nilai Baru"}
+            </label>
+            <input
+              id={valInputId}
+              type="number"
+              inputMode="numeric"
+              value={valueInput}
+              onChange={(e) => {
+                setValueInput(e.target.value);
+                if (validationError) setValidationError("");
+              }}
+              placeholder="55"
+              className="font-mono-code mt-1 min-h-[44px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-2 text-base font-semibold text-[var(--ink)]"
+            />
+          </div>
+        ) : null}
+
+        {activeTab === "classic" ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleRunSet}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] transition-colors hover:opacity-90 sm:text-sm"
+            >
+              Set a[i] = nilai
+            </button>
+            <button
+              type="button"
+              onClick={handleRunGet}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--cobalt)] px-4 py-2 text-xs font-bold text-[var(--cobalt-ink)] transition-colors hover:opacity-90 sm:text-sm"
+            >
+              Get a[i]
+            </button>
+            <button
+              type="button"
+              onClick={handleRunSearch}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--cobalt)] bg-[var(--surface)] px-4 py-2 text-xs font-bold text-[var(--cobalt)] hover:bg-[var(--cobalt-soft)] sm:text-sm"
+            >
+              <SearchIcon size={14} />
+              <span>Search nilai</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleRandomize}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--cobalt)] sm:text-sm"
+            >
+              <ResetIcon size={13} />
+              <span>Acak isi</span>
+            </button>
+          </div>
+        ) : null}
+
+        {activeTab === "insert" ? (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setIndexInput("0")}
+              className="font-mono-code min-h-[44px] rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] hover:border-[var(--cobalt)]"
+            >
+              Awal [0]
+            </button>
+            <button
+              type="button"
+              onClick={() => setIndexInput(String(Math.floor(items.length / 2)))}
+              className="font-mono-code min-h-[44px] rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] hover:border-[var(--cobalt)]"
+            >
+              Tengah [{Math.floor(items.length / 2)}]
+            </button>
+            <button
+              type="button"
+              onClick={() => setIndexInput(String(Math.min(items.length, ARRAY_CAPACITY - 1)))}
+              className="font-mono-code min-h-[44px] rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] hover:border-[var(--cobalt)]"
+            >
+              Akhir [{Math.min(items.length, ARRAY_CAPACITY - 1)}]
+            </button>
+            {items.length >= ARRAY_CAPACITY ? (
+              <button
+                type="button"
+                onClick={handleFreeTailSlot}
+                className="font-mono-code min-h-[44px] rounded-lg border border-[var(--accent)] bg-[var(--accent-soft)] px-3 text-xs font-bold text-[var(--accent)]"
+              >
+                Kosongkan [7] dulu
+              </button>
+            ) : null}
+          </div>
+        ) : null}
+
+        {activeTab !== "classic" ? (
+          <button
+            type="submit"
+            className="ml-auto inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--accent)] px-6 py-2 text-sm font-bold text-[var(--accent-ink)] transition-colors hover:opacity-90"
+          >
+            {activeTab === "insert" ? "Sisip Elemen" : "Hapus Indeks"}
+          </button>
+        ) : null}
       </div>
-
-      {activeTab === "insert" ? (
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setIndexInput("0")}
-            className="font-mono-code min-h-[44px] rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] hover:border-[var(--cobalt)]"
-          >
-            Awal [0]
-          </button>
-          <button
-            type="button"
-            onClick={() => setIndexInput(String(Math.floor(items.length / 2)))}
-            className="font-mono-code min-h-[44px] rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] hover:border-[var(--cobalt)]"
-          >
-            Tengah [{Math.floor(items.length / 2)}]
-          </button>
-          <button
-            type="button"
-            onClick={() => setIndexInput(String(Math.min(items.length, ARRAY_CAPACITY - 1)))}
-            className="font-mono-code min-h-[44px] rounded-lg border border-[var(--line)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--ink)] hover:border-[var(--cobalt)]"
-          >
-            Akhir [{Math.min(items.length, ARRAY_CAPACITY - 1)}]
-          </button>
-        </div>
-      ) : null}
-
-      <button
-        type="submit"
-        className="ml-auto inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--accent)] px-6 py-2 text-sm font-bold text-[var(--accent-ink)] transition-colors hover:opacity-90"
-      >
-        {activeTab === "insert"
-          ? "Sisip Elemen"
-          : activeTab === "read"
-            ? "Baca Indeks"
-            : "Hapus Indeks"}
-      </button>
     </form>
   );
 
@@ -243,11 +362,11 @@ export function ArraySimulator() {
         <span className="font-mono-code font-semibold text-[var(--ink)]">
           Klik slot untuk memilih indeks langsung
         </span>
-        <span className="font-mono-code">Kapasitas Tetap: {ARRAY_CAPACITY}</span>
+        <span className="font-mono-code">n = {ARRAY_CAPACITY} · indeks 0 sampai {ARRAY_CAPACITY - 1}</span>
       </div>
 
       <div className="overflow-x-auto pb-1 pt-1">
-        <div className="grid min-w-[520px] grid-cols-7 gap-2.5">
+        <div className="grid min-w-[580px] grid-cols-8 gap-2">
           {slots.map(({ index, item }) => {
             const step = playback.currentStep;
             const isFound = step?.foundIndex === index;
@@ -263,13 +382,13 @@ export function ArraySimulator() {
               : "border-dashed border-[var(--line)] bg-[var(--surface-muted)]/60";
 
             if (isFound || isInserted) {
-              badge = isInserted ? "Baru" : "Terbaca";
+              badge = isInserted ? "Diubah / Baru" : "Ketemu";
               slotClass = "border-[var(--success-ink)] bg-[var(--success-bg)]";
             } else if (isRemoving) {
               badge = "Dihapus";
               slotClass = "border-[var(--danger-ink)] bg-[var(--danger-bg)]";
             } else if (isActive) {
-              badge = "Diakses";
+              badge = step?.phase === "scan" ? "Periksa" : "Diakses";
               slotClass = "border-[var(--accent)] bg-[var(--accent-soft)]";
             } else if (isShifted) {
               badge = "Digeser";
@@ -299,7 +418,13 @@ export function ArraySimulator() {
                 <button
                   type="button"
                   onClick={() => {
+                    if (playback.hasActiveRun && !playback.isAutoPlaying) {
+                      playback.clearRun();
+                    }
                     setIndexInput(String(index));
+                    if (item) {
+                      setValueInput(String(item.value));
+                    }
                     setValidationError("");
                   }}
                   aria-label={`Pilih slot indeks ${index}${item ? `, berisi ${item.value}` : ", kosong"}`}
@@ -308,9 +433,9 @@ export function ArraySimulator() {
                   <AnimatePresence mode="popLayout">
                     {item ? (
                       <motion.span
-                        key={item.id}
+                        key={`${item.id}-${item.value}`}
                         layout
-                        initial={{ opacity: 0, scale: 0.8, y: -10 }}
+                        initial={{ opacity: 0, scale: 0.82, y: -8 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.75, y: 10 }}
                         className="font-mono-code text-xl font-bold text-[var(--ink)]"
@@ -334,6 +459,44 @@ export function ArraySimulator() {
     </div>
   );
 
+  const footerNote = (
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+      <div className="md:col-span-6">
+        <h3 className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--cobalt)]">
+          Riwayat Aksi Terakhir
+        </h3>
+        {historyLog.length === 0 ? (
+          <p className="mt-1.5 text-sm text-[var(--ink-muted)]">
+            Belum ada riwayat aksi. Coba Set a[i], Get a[i], Search nilai, atau Sisip / Hapus.
+          </p>
+        ) : (
+          <ol className="mt-2 space-y-1 text-xs font-medium text-[var(--ink)]">
+            {historyLog.map((entry, idx) => (
+              <li key={idx} className="font-mono-code">
+                {idx + 1}. {entry}
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+      <div className="border-t border-[var(--line)] pt-3 md:col-span-6 md:border-l md:border-t-0 md:pl-5 md:pt-0">
+        <h3 className="font-mono-code text-xs font-bold uppercase tracking-wider text-[var(--accent)]">
+          Ringkasan O(1) vs O(n)
+        </h3>
+        <ul className="mt-1.5 space-y-1 text-xs text-[var(--ink-muted)] sm:text-sm">
+          <li>
+            <strong className="font-mono-code text-[var(--ink)]">O(1):</strong> Set a[i] dan Get a[i]
+            langsung menghitung alamat indeks dalam 1 tahap.
+          </li>
+          <li>
+            <strong className="font-mono-code text-[var(--ink)]">O(n):</strong> Search nilai (tanpa
+            indeks) serta Sisip / Hapus di tengah harus memeriksa atau menggeser elemen lain.
+          </li>
+        </ul>
+      </div>
+    </div>
+  );
+
   return (
     <SimulatorShell
       title="Array"
@@ -349,8 +512,9 @@ export function ArraySimulator() {
       algorithmSteps={ARRAY_ALGO_STEPS[activeTab]}
       playback={playback}
       onReset={handleReset}
-      idleTitle="Siap Menguji Array"
-      idleText="Klik salah satu kotak indeks atau isi angka di atas, lalu tekan tombol aksi untuk melihat animasinya."
+      idleTitle="Array berisi 8 elemen (0..7)"
+      idleText="Coba Set a[i] = nilai, Get a[i], Search nilai, atau pindah tab untuk menguji Sisip & Hapus dengan pergeseran."
+      footerNote={footerNote}
     />
   );
 }
