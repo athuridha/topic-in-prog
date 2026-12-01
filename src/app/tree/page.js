@@ -1,16 +1,11 @@
-import { StructurePageLayout } from "@/components/StructurePageLayout";
-import { TreeSimulator } from "@/components/simulators/TreeSimulator";
+import { StructureExplanationPage } from "@/components/StructureExplanationPage";
 
 export const metadata = {
-  title: "05 Tree",
+  title: "05 Tree - Penjelasan",
   description:
-    "Penjelasan Binary Tree, BST, AVL, inspektor peran simpul, dan simulasi traversal Preorder, Inorder, Postorder, serta Level-order (BFS).",
+    "Penjelasan Tree (Root, Parent, Child, Sibling, Leaf, Height, Subtree, BST, AVL) sebelum masuk ke simulasi interaktif.",
 };
 
-export default function TreePage() {
-  return (
-    <StructurePageLayout structureId="tree">
-      <TreeSimulator />
-    </StructurePageLayout>
-  );
+export default function TreeExplanationPage() {
+  return <StructureExplanationPage structureId="tree" />;
 }

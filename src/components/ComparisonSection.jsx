@@ -11,8 +11,8 @@ const HEAD_TO_HEAD = [
     tahap: "Baca data ke-5 -> Array: 1 tahap langsung | Linked List: 5 tahap telusur dari HEAD.",
     why: "Array menaruh kotak berjejer rapat sehingga alamat indeks langsung dihitung. Linked List menyebar node di memori sehingga program harus mengikuti rantai NEXT, tetapi cukup memutus 1 pointer saat menyisip.",
     links: [
-      { label: "Uji Array", href: "/array" },
-      { label: "Uji Linked List", href: "/linked-list" },
+      { label: "Uji Array", href: "/array/simulasi" },
+      { label: "Uji Linked List", href: "/linked-list/simulasi" },
     ],
   },
   {
@@ -21,8 +21,8 @@ const HEAD_TO_HEAD = [
     tahap: "Ambil data aktif -> Stack: 1 tahap di TOP | Queue: 1 tahap di FRONT.",
     why: "Stack memakai prinsip terakhir masuk pertama keluar agar riwayat terbaru (seperti Undo atau DFS) bisa dibatalkan instan. Queue melayani antrean pertama di FRONT agar proses berjalan adil sesuai giliran (seperti antrean bank atau BFS).",
     links: [
-      { label: "Uji Stack", href: "/stack" },
-      { label: "Uji Queue", href: "/queue" },
+      { label: "Uji Stack", href: "/stack/simulasi" },
+      { label: "Uji Queue", href: "/queue/simulasi" },
     ],
   },
   {
@@ -31,8 +31,8 @@ const HEAD_TO_HEAD = [
     tahap: "Cari di 1.000 data -> Linear: hingga 1.000 tahap | Tree seimbang (AVL): sekitar 10 tahap.",
     why: "Pada Array tak terurut atau Linked List, data diperiksa satu demi satu. Pada Binary Search Tree, tiap cek langsung membuang setengah cabang kiri atau kanan sehingga jumlah tahap turun drastis.",
     links: [
-      { label: "Uji Tree", href: "/tree" },
-      { label: "Uji Linked List", href: "/linked-list" },
+      { label: "Uji Tree", href: "/tree/simulasi" },
+      { label: "Uji Linked List", href: "/linked-list/simulasi" },
     ],
   },
   {
@@ -41,8 +41,8 @@ const HEAD_TO_HEAD = [
     tahap: "Telusur seluruh simpul -> Keduanya melewati tiap simpul dan sisi sekali (maksimal V + E tahap).",
     why: "Tree melarang jalur melingkar agar alur dari Root ke Leaf selalu jelas satu jalur (seperti folder). Graph mengizinkan cabang bebas dan loop sehingga peta jalan maupun jaringan pertemanan bisa dimodelkan apa adanya.",
     links: [
-      { label: "Uji Tree", href: "/tree" },
-      { label: "Uji Graph", href: "/graph" },
+      { label: "Uji Tree", href: "/tree/simulasi" },
+      { label: "Uji Graph", href: "/graph/simulasi" },
     ],
   },
 ];

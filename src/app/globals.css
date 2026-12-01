@@ -24,24 +24,24 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0D1124;
-  --surface: #151B36;
-  --surface-muted: #1B2344;
-  --wash: #161F42;
-  --ink: #F3F6FF;
-  --ink-muted: #A6B1D0;
-  --line: #2C3761;
-  --border-strong: #7B87AD;
-  --cobalt: #7EA2FF;
-  --cobalt-ink: #0B1024;
-  --cobalt-soft: #1E2A54;
-  --accent: #FFA24B;
-  --accent-ink: #1A0D02;
-  --accent-soft: #3B2310;
-  --success-ink: #7AE0AC;
-  --success-bg: #133426;
-  --danger-ink: #FF9898;
-  --danger-bg: #3B1A22;
+  --bg: #0D0E11;
+  --surface: #16171B;
+  --surface-muted: #1E2026;
+  --wash: #16181E;
+  --ink: #F3F4F6;
+  --ink-muted: #A1A5B0;
+  --line: #2B2D35;
+  --border-strong: #7C808D;
+  --cobalt: #6DA3FF;
+  --cobalt-ink: #090A0D;
+  --cobalt-soft: #1E2634;
+  --accent: #F79D45;
+  --accent-ink: #160A00;
+  --accent-soft: #2E2114;
+  --success-ink: #6FE3A8;
+  --success-bg: #132B20;
+  --danger-ink: #FF9494;
+  --danger-bg: #2E171B;
 }
 
 @layer base {

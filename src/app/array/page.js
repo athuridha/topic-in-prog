@@ -1,16 +1,11 @@
-import { StructurePageLayout } from "@/components/StructurePageLayout";
-import { ArraySimulator } from "@/components/simulators/ArraySimulator";
+import { StructureExplanationPage } from "@/components/StructureExplanationPage";
 
 export const metadata = {
-  title: "01 Array",
+  title: "01 Array - Penjelasan",
   description:
-    "Penjelasan Array (indeks 0, ukuran tetap, random access) dan simulasi interaktif sisip, baca indeks, serta hapus elemen langkah demi langkah.",
+    "Penjelasan lengkap Array (indeks 0, ukuran tetap, random access, jumlah tahap operasi) sebelum masuk ke simulasi interaktif.",
 };
 
-export default function ArrayPage() {
-  return (
-    <StructurePageLayout structureId="array">
-      <ArraySimulator />
-    </StructurePageLayout>
-  );
+export default function ArrayExplanationPage() {
+  return <StructureExplanationPage structureId="array" />;
 }

@@ -331,7 +331,7 @@ export function HeroIsometricScene() {
             <stop offset="100%" stopColor="#16216B" />
           </linearGradient>
           <filter id={`cardShadow-${uid}`} x="-20%" y="-20%" width="140%" height="150%">
-            <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#2638A8" floodOpacity="0.14" />
+            <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#000000" floodOpacity="0.14" />
           </filter>
           <marker
             id={`arrowIdle-${uid}`}

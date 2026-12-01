@@ -1,16 +1,11 @@
-import { StructurePageLayout } from "@/components/StructurePageLayout";
-import { StackSimulator } from "@/components/simulators/StackSimulator";
+import { StructureExplanationPage } from "@/components/StructureExplanationPage";
 
 export const metadata = {
-  title: "03 Stack",
+  title: "03 Stack - Penjelasan",
   description:
-    "Penjelasan Stack LIFO, analogi tumpukan piring, penerapan fitur undo, serta simulasi interaktif Push, Pop, dan Peek dengan penanda TOP.",
+    "Penjelasan Stack (prinsip LIFO, penunjuk TOP, analogi tumpukan piring, penerapan Undo, dan jumlah tahap) sebelum simulasi.",
 };
 
-export default function StackPage() {
-  return (
-    <StructurePageLayout structureId="stack">
-      <StackSimulator />
-    </StructurePageLayout>
-  );
+export default function StackExplanationPage() {
+  return <StructureExplanationPage structureId="stack" />;
 }

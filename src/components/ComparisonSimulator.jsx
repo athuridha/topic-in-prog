@@ -297,7 +297,7 @@ function MiniGraphVisual({ lane }) {
 function LaneCard({ lane, tone }) {
   const accentText = tone === "a" ? "text-[var(--cobalt)]" : "text-[var(--accent)]";
   const borderTone = lane.finished
-    ? "border-[var(--success)]"
+    ? "border-[var(--success-ink)]/60"
     : tone === "a"
       ? "border-[var(--cobalt)]/45"
       : "border-[var(--accent)]/45";
@@ -310,7 +310,7 @@ function LaneCard({ lane, tone }) {
           <span
             className={`font-mono-code rounded-full px-2.5 py-1 text-xs font-bold ${
               lane.finished
-                ? "bg-[var(--success-soft)] text-[var(--success-ink)]"
+                ? "bg-[var(--success-bg)] text-[var(--success-ink)]"
                 : "bg-[var(--surface)] text-[var(--ink)]"
             }`}
           >

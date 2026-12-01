@@ -71,13 +71,19 @@ export function StructuresOverview() {
               </dl>
             </div>
 
-            <div className="mt-6 pt-2">
+            <div className="mt-6 flex flex-wrap gap-2 pt-2">
               <Link
                 href={arrayItem.href}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-[var(--cobalt)] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold text-[var(--cobalt)] transition-colors hover:bg-[var(--cobalt-soft)]"
+                className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-full border-2 border-[var(--cobalt)] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold text-[var(--cobalt)] transition-colors hover:bg-[var(--cobalt-soft)]"
               >
-                <PlayIcon size={14} />
-                <span>Buka Simulasi Array</span>
+                <span>Penjelasan Array</span>
+              </Link>
+              <Link
+                href={arrayItem.simHref}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[var(--cobalt)] px-4 py-2.5 text-sm font-bold text-[var(--cobalt-ink)] transition-colors hover:opacity-90"
+              >
+                <PlayIcon size={13} />
+                <span>Simulasi</span>
               </Link>
             </div>
           </motion.article>
@@ -126,13 +132,19 @@ export function StructuresOverview() {
               </div>
             </div>
 
-            <div className="mt-6 pt-2">
+            <div className="mt-6 flex flex-wrap gap-2.5 pt-2">
               <Link
                 href={linkedListItem.href}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--cobalt)] px-6 py-3 text-sm font-bold text-[var(--cobalt-ink)] transition-colors hover:opacity-90"
               >
-                <PlayIcon size={15} />
-                <span>Buka Simulasi Linked List (3 Jenis)</span>
+                <span>Penjelasan Linked List (3 Jenis)</span>
+              </Link>
+              <Link
+                href={linkedListItem.simHref}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border-2 border-[var(--cobalt)] bg-[var(--surface)] px-5 py-3 text-sm font-bold text-[var(--cobalt)] transition-colors hover:bg-[var(--cobalt-soft)]"
+              >
+                <PlayIcon size={14} />
+                <span>Simulasi</span>
               </Link>
             </div>
           </motion.article>
@@ -186,13 +198,19 @@ export function StructuresOverview() {
                   </ul>
                 </div>
 
-                <div>
+                <div className="flex flex-wrap gap-2">
                   <Link
                     href={item.href}
                     className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[var(--cobalt)] bg-[var(--surface)] px-5 py-2.5 text-sm font-bold text-[var(--cobalt)] transition-colors hover:bg-[var(--cobalt-soft)]"
                   >
-                    <PlayIcon size={14} />
-                    <span>Buka Simulasi {item.name}</span>
+                    <span>Penjelasan {item.name}</span>
+                  </Link>
+                  <Link
+                    href={item.simHref}
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[var(--cobalt)] px-4 py-2.5 text-sm font-bold text-[var(--cobalt-ink)] transition-colors hover:opacity-90"
+                  >
+                    <PlayIcon size={13} />
+                    <span>Simulasi</span>
                   </Link>
                 </div>
               </article>
@@ -230,13 +248,19 @@ export function StructuresOverview() {
                 </p>
               </div>
 
-              <div>
+              <div className="flex flex-wrap gap-2.5">
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-bold text-[var(--accent-ink)] transition-colors hover:opacity-90"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border-2 border-[var(--accent)] bg-[var(--surface)] px-5 py-2.5 text-sm font-bold text-[var(--accent)] transition-colors hover:bg-[var(--accent-soft)]"
+                >
+                  <span>Penjelasan {item.name}</span>
+                </Link>
+                <Link
+                  href={item.simHref}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-ink)] transition-colors hover:opacity-90"
                 >
                   <PlayIcon size={14} />
-                  <span>Buka Simulasi {item.name}</span>
+                  <span>Simulasi</span>
                 </Link>
               </div>
             </article>

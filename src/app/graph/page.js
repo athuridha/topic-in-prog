@@ -1,16 +1,11 @@
-import { StructurePageLayout } from "@/components/StructurePageLayout";
-import { GraphSimulator } from "@/components/simulators/GraphSimulator";
+import { StructureExplanationPage } from "@/components/StructureExplanationPage";
 
 export const metadata = {
-  title: "06 Graph",
+  title: "06 Graph - Penjelasan",
   description:
-    "Penjelasan Graph (vertex, edge, directed/undirected, weighted/unweighted) dan simulasi traversal DFS (Stack) serta BFS (Queue).",
+    "Penjelasan Graph (Vertex, Edge, Directed/Undirected, Weighted/Unweighted, DFS & BFS) sebelum masuk ke simulasi interaktif.",
 };
 
-export default function GraphPage() {
-  return (
-    <StructurePageLayout structureId="graph">
-      <GraphSimulator />
-    </StructurePageLayout>
-  );
+export default function GraphExplanationPage() {
+  return <StructureExplanationPage structureId="graph" />;
 }

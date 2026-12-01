@@ -8,7 +8,8 @@ import { CloseIcon, LayersIcon, MenuIcon, StructureIcon } from "@/components/Ico
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { ENAM_STRUKTUR } from "@/data/structures";
 
-const STRUCTURE_HREFS = ENAM_STRUKTUR.map((item) => item.href);
+const isMateriRoute = (pathname, item) =>
+  pathname === item.href || pathname === item.simHref;
 
 function ChevronDown({ open }) {
   return (
@@ -68,7 +69,7 @@ export function Header() {
   const hoverTimer = useRef(null);
 
   const isHome = pathname === "/";
-  const isMateri = STRUCTURE_HREFS.includes(pathname);
+  const isMateri = ENAM_STRUKTUR.some((item) => isMateriRoute(pathname, item));
   const isCompare = pathname === "/perbandingan";
 
   useEffect(() => {
@@ -124,7 +125,7 @@ export function Header() {
     <header
       className={`sticky top-0 z-50 transition-[background-color,box-shadow,border-color] duration-200 ${
         scrolled || menuOpen
-          ? "border-b border-[var(--line)] bg-[var(--bg)]/85 shadow-[0_6px_24px_-18px_rgba(38,56,168,0.45)] backdrop-blur-md"
+          ? "border-b border-[var(--line)] bg-[var(--bg)]/85 shadow-[0_6px_24px_-18px_rgba(0,0,0,0.28)] backdrop-blur-md"
           : "border-b border-transparent bg-[var(--bg)]"
       }`}
     >
@@ -180,10 +181,10 @@ export function Header() {
                   transition={{ duration: 0.16 }}
                   className="absolute left-1/2 top-full z-50 w-[560px] pt-3"
                 >
-                  <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-3 shadow-[0_24px_48px_-24px_rgba(38,56,168,0.45)]">
+                  <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-3 shadow-[0_24px_48px_-24px_rgba(0,0,0,0.35)]">
                     <ul className="grid grid-cols-2 gap-1">
                       {ENAM_STRUKTUR.map((item) => {
-                        const active = pathname === item.href;
+                        const active = isMateriRoute(pathname, item);
                         return (
                           <li key={item.id}>
                             <Link
@@ -302,7 +303,7 @@ export function Header() {
               </p>
               <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
                 {ENAM_STRUKTUR.map((item) => {
-                  const active = pathname === item.href;
+                  const active = isMateriRoute(pathname, item);
                   return (
                     <li key={item.id}>
                       <Link

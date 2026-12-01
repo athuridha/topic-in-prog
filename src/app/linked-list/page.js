@@ -1,16 +1,11 @@
-import { StructurePageLayout } from "@/components/StructurePageLayout";
-import { LinkedListSimulator } from "@/components/simulators/LinkedListSimulator";
+import { StructureExplanationPage } from "@/components/StructureExplanationPage";
 
 export const metadata = {
-  title: "02 Linked List",
+  title: "02 Linked List - Penjelasan",
   description:
-    "Penjelasan Singly, Doubly, dan Circular Linked List beserta simulasi interaktif tambah awal/akhir/posisi, cari nilai, hapus nilai, dan hapus node pertama.",
+    "Penjelasan lengkap Singly, Doubly, dan Circular Linked List (HEAD, TAIL, PREV, NEXT, NULL, dan jumlah tahap) sebelum simulasi.",
 };
 
-export default function LinkedListPage() {
-  return (
-    <StructurePageLayout structureId="linked-list">
-      <LinkedListSimulator />
-    </StructurePageLayout>
-  );
+export default function LinkedListExplanationPage() {
+  return <StructureExplanationPage structureId="linked-list" />;
 }

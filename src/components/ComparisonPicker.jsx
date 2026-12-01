@@ -174,16 +174,19 @@ export function ComparisonPicker() {
       </ul>
 
       <div className="mt-2 flex flex-wrap gap-2">
-        {[a, b].map((id) => (
-          <Link
-            key={id}
-            href={ENAM_STRUKTUR.find((item) => item.id === id)?.href ?? "/"}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-sm font-bold text-[var(--cobalt)] hover:border-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]"
-          >
-            <StructureIcon id={id} size={15} />
-            <span>Coba simulasi {nameOf(id)}</span>
-          </Link>
-        ))}
+        {[a, b].map((id) => {
+          const st = ENAM_STRUKTUR.find((item) => item.id === id);
+          return (
+            <Link
+              key={id}
+              href={st?.simHref ?? "/"}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 text-sm font-bold text-[var(--cobalt)] hover:border-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]"
+            >
+              <StructureIcon id={id} size={15} />
+              <span>Coba simulasi {nameOf(id)}</span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

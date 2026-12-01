@@ -1,16 +1,11 @@
-import { StructurePageLayout } from "@/components/StructurePageLayout";
-import { QueueSimulator } from "@/components/simulators/QueueSimulator";
+import { StructureExplanationPage } from "@/components/StructureExplanationPage";
 
 export const metadata = {
-  title: "04 Queue",
+  title: "04 Queue - Penjelasan",
   description:
-    "Penjelasan Queue FIFO, penerapan sistem antrean bank, dan simulasi interaktif Enqueue, Dequeue, serta Peek dengan penanda FRONT dan REAR.",
+    "Penjelasan Queue (prinsip FIFO, ujung FRONT dan REAR, analogi sistem antrean bank, dan jumlah tahap) sebelum simulasi.",
 };
 
-export default function QueuePage() {
-  return (
-    <StructurePageLayout structureId="queue">
-      <QueueSimulator />
-    </StructurePageLayout>
-  );
+export default function QueueExplanationPage() {
+  return <StructureExplanationPage structureId="queue" />;
 }
