@@ -1,14 +1,17 @@
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
+import { MotionRoot } from "@/components/MotionRoot";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: ["700", "800"],
   variable: "--font-display",
   display: "swap",
 });
 
-const ibmPlexSans = IBM_Plex_Sans({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
@@ -23,9 +26,12 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata = {
-  title: "Struktur Data | Visualisasi Interaktif Pertemuan 9 & 10",
+  title: {
+    default: "Struktur Data | Visualisasi & Simulasi Interaktif",
+    template: "%s | Struktur Data",
+  },
   description:
-    "Media belajar interaktif Bahasa Indonesia untuk enam struktur data (Array, Linked List, Stack, Queue, Tree, Graph) dan simulasi Singly Linked List langkah demi langkah.",
+    "Media belajar interaktif Bahasa Indonesia bergaya edukasi isometrik dengan halaman simulasi terpisah untuk Array, Linked List, Stack, Queue, Tree, dan Graph.",
 };
 
 // Set data-theme before hydration so light/dark preference paints without flash.
@@ -48,7 +54,7 @@ export default function RootLayout({ children }) {
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${outfit.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
@@ -57,7 +63,15 @@ export default function RootLayout({ children }) {
         <a href="#konten-utama" className="skip-link rounded-md">
           Lewati ke konten utama
         </a>
-        {children}
+        <MotionRoot>
+          <div className="flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)]">
+            <Header />
+            <main id="konten-utama" className="flex-1">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </MotionRoot>
       </body>
     </html>
   );

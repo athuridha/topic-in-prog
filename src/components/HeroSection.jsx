@@ -1,81 +1,85 @@
+"use client";
+
+import Link from "next/link";
+import { motion } from "motion/react";
 import { ENAM_STRUKTUR, INTRO_MATERI } from "@/data/structures";
+import { PlayIcon, StructureIcon } from "@/components/Icons";
+import { HeroIsometricScene } from "@/components/HeroIsometricScene";
 
 export function HeroSection() {
   return (
     <section
       id="pengantar"
       aria-labelledby="judul-utama"
-      className="border-b border-[var(--line)] bg-[var(--bg)] py-10 sm:py-14 lg:py-16"
+      className="relative overflow-hidden border-b border-[var(--line)] bg-[var(--bg)] py-10 sm:py-14 lg:py-16"
     >
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:gap-12 lg:px-8">
-        <div className="lg:col-span-7">
-          <p className="font-mono-code text-xs font-semibold uppercase tracking-wider text-[var(--cobalt)] sm:text-sm">
-            {INTRO_MATERI.kicker}
-          </p>
-
-          <h1
-            id="judul-utama"
-            className="font-display mt-3 text-[clamp(2.25rem,4.8vw,3.75rem)] font-bold leading-[1.08] tracking-tight text-[var(--ink)]"
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="lg:col-span-5"
           >
-            {INTRO_MATERI.headline}
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-            {INTRO_MATERI.summary}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={INTRO_MATERI.primaryCta.href}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[var(--cobalt)] px-6 py-3 text-sm font-semibold text-[var(--cobalt-ink)] transition-colors hover:opacity-90 sm:text-base"
+            <h1
+              id="judul-utama"
+              className="font-display text-[clamp(2.3rem,4.4vw,3.6rem)] font-extrabold leading-[1.05] tracking-tight"
             >
-              {INTRO_MATERI.primaryCta.label}
-            </a>
-            <a
-              href={INTRO_MATERI.secondaryCta.href}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--surface)] px-6 py-3 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--cobalt)] hover:text-[var(--cobalt)] sm:text-base"
-            >
-              {INTRO_MATERI.secondaryCta.label}
-            </a>
+              <span className="block text-[var(--ink)]">{INTRO_MATERI.headlineLead}</span>
+              <span className="block text-[var(--cobalt)]">{INTRO_MATERI.headlineAccent}</span>
+            </h1>
+
+            <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+              {INTRO_MATERI.summary}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href={INTRO_MATERI.primaryCta.href}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-bold text-[var(--accent-ink)] shadow-sm transition-colors hover:opacity-90"
+              >
+                <PlayIcon size={14} />
+                <span>{INTRO_MATERI.primaryCta.label}</span>
+              </Link>
+              <Link
+                href={INTRO_MATERI.secondaryCta.href}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-[var(--cobalt)] bg-[var(--surface)] px-6 py-3 text-sm font-bold text-[var(--cobalt)] transition-colors hover:bg-[var(--cobalt-soft)]"
+              >
+                {INTRO_MATERI.secondaryCta.label}
+              </Link>
+            </div>
+          </motion.div>
+
+          <div className="lg:col-span-7 lg:-mr-6">
+            <HeroIsometricScene />
           </div>
         </div>
 
-        <aside
-          aria-label="Peta ringkas enam struktur data"
-          className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-5 sm:p-6 lg:col-span-5"
+        {/* Quick 6-route strip */}
+        <nav
+          aria-label="Pintasan cepat enam halaman struktur data"
+          className="mt-10 grid grid-cols-2 gap-3 border-t border-[var(--line)] pt-8 sm:grid-cols-3 lg:grid-cols-6"
         >
-          <div className="flex items-baseline justify-between border-b border-[var(--line)] pb-3">
-            <h2 className="font-display text-lg font-bold text-[var(--ink)]">
-              Peta Ringkas Enam Struktur
-            </h2>
-            <span className="font-mono-code text-xs text-[var(--ink-muted)]">
-              Pertemuan 9
-            </span>
-          </div>
-
-          <ol className="mt-2 divide-y divide-[var(--line)]">
-            {ENAM_STRUKTUR.map((item) => (
-              <li key={item.id}>
-                <a
-                  href={`#${item.anchorId}`}
-                  className="group flex min-h-[44px] items-baseline justify-between gap-3 py-2.5 text-left transition-colors hover:text-[var(--cobalt)]"
-                >
-                  <span className="flex items-baseline gap-2.5">
-                    <span className="font-mono-code text-xs font-semibold text-[var(--accent)]">
-                      {item.number}
-                    </span>
-                    <span className="text-sm font-semibold text-[var(--ink)] group-hover:text-[var(--cobalt)]">
-                      {item.name}
-                    </span>
-                  </span>
-                  <span className="text-right text-xs text-[var(--ink-muted)]">
-                    {item.shortRule}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </aside>
+          {ENAM_STRUKTUR.map((item) => (
+            <Link
+              key={item.id}
+              href={item.href}
+              className="group flex min-h-[54px] items-center gap-2.5 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)] px-3.5 py-2.5 transition-colors hover:border-[var(--cobalt)] hover:bg-[var(--cobalt-soft)]"
+            >
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--surface)] text-[var(--cobalt)] group-hover:bg-[var(--cobalt)] group-hover:text-[var(--cobalt-ink)]">
+                <StructureIcon id={item.id} size={17} />
+              </span>
+              <span className="flex flex-col">
+                <span className="font-mono-code text-[10px] font-semibold text-[var(--accent)]">
+                  {item.number}
+                </span>
+                <span className="text-sm font-bold text-[var(--ink)]">
+                  {item.name}
+                </span>
+              </span>
+            </Link>
+          ))}
+        </nav>
       </div>
     </section>
   );
