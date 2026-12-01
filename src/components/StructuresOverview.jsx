@@ -60,9 +60,14 @@ export function StructuresOverview() {
               <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                 {arrayItem.summary}
               </p>
-              <p className="mt-2 text-xs font-semibold text-[var(--accent)]">
-                WHY: {arrayItem.whyTitle}
-              </p>
+              <div className="mt-3 flex items-baseline gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)]/70 px-3.5 py-2.5 text-xs">
+                <span className="font-mono-code shrink-0 rounded-md bg-[var(--cobalt-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--cobalt)]">
+                  WHY
+                </span>
+                <span className="font-medium leading-snug text-[var(--ink)]">
+                  {arrayItem.whyTitle}
+                </span>
+              </div>
 
               <dl className="mt-5 grid grid-cols-1 gap-2.5 border-t border-[var(--line)] pt-4">
                 {arrayItem.facts.map((f) => (
@@ -119,9 +124,14 @@ export function StructuresOverview() {
               <p className="mt-3 text-base leading-relaxed text-[var(--ink-muted)]">
                 {linkedListItem.summary}
               </p>
-              <p className="mt-2 text-xs font-semibold text-[var(--accent)]">
-                WHY: {linkedListItem.whyTitle}
-              </p>
+              <div className="mt-3 flex items-baseline gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)]/70 px-3.5 py-2.5 text-xs">
+                <span className="font-mono-code shrink-0 rounded-md bg-[var(--cobalt-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--cobalt)]">
+                  WHY
+                </span>
+                <span className="font-medium leading-snug text-[var(--ink)]">
+                  {linkedListItem.whyTitle}
+                </span>
+              </div>
 
               <div className="mt-5 grid grid-cols-1 gap-3 border-t border-[var(--line)] pt-5 sm:grid-cols-3">
                 {linkedListItem.facts.map((fact) => (
@@ -192,9 +202,14 @@ export function StructuresOverview() {
                   <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                     {item.summary}
                   </p>
-                  <p className="mt-2 text-xs font-semibold text-[var(--accent)]">
-                    WHY: {item.whyTitle}
-                  </p>
+                  <div className="mt-3 flex items-baseline gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)]/70 px-3.5 py-2.5 text-xs">
+                    <span className="font-mono-code shrink-0 rounded-md bg-[var(--cobalt-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--cobalt)]">
+                      WHY
+                    </span>
+                    <span className="font-medium leading-snug text-[var(--ink)]">
+                      {item.whyTitle}
+                    </span>
+                  </div>
                   <ul className="mt-4 space-y-1.5 text-sm text-[var(--ink)]">
                     {item.operations.map((op) => (
                       <li key={op.title}>
@@ -252,9 +267,14 @@ export function StructuresOverview() {
                 <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
                   {item.summary}
                 </p>
-                <p className="mt-2 text-xs font-semibold text-[var(--accent)]">
-                  WHY: {item.whyTitle}
-                </p>
+                <div className="mt-3 flex items-baseline gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface-muted)]/70 px-3.5 py-2.5 text-xs">
+                  <span className="font-mono-code shrink-0 rounded-md bg-[var(--cobalt-soft)] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[var(--cobalt)]">
+                    WHY
+                  </span>
+                  <span className="font-medium leading-snug text-[var(--ink)]">
+                    {item.whyTitle}
+                  </span>
+                </div>
                 <p className="mt-3 text-sm text-[var(--ink-muted)]">
                   Contoh: {item.examples}
                 </p>

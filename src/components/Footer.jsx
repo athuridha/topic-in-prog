@@ -3,6 +3,7 @@ import { GitHubIcon } from "@/components/Icons";
 
 const FOOTER_LINKS = [
   { label: "Beranda", href: "/" },
+  { label: "Materi", href: "/materi" },
   { label: "Array", href: "/array" },
   { label: "Linked List", href: "/linked-list" },
   { label: "Stack", href: "/stack" },
@@ -15,7 +16,7 @@ const FOOTER_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--line)] bg-[var(--bg)] py-10">
+    <footer className="border-t border-[var(--line)] bg-[var(--bg)] pb-24 pt-10 lg:pb-10">
       <div className="mx-auto flex max-w-6xl flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
         <div>
           <p className="font-display text-lg font-bold text-[var(--ink)]">
