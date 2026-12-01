@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg: #FAF8F4;
+  --surface: #FFFFFF;
+  --surface-muted: #F0ECE3;
+  --ink: #181A1F;
+  --ink-muted: #4E535E;
+  --line: #D8D2C5;
+  --border-strong: #6B6860;
+  --cobalt: #1E4D8C;
+  --cobalt-ink: #FFFFFF;
+  --cobalt-soft: #E9F0FA;
+  --accent: #C0392B;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #FCECEB;
+  --success-ink: #145A32;
+  --success-bg: #E8F6EE;
+  --danger-ink: #922B21;
+  --danger-bg: #FDEDEC;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121418;
+  --surface: #1A1D24;
+  --surface-muted: #232732;
+  --ink: #F3F1EC;
+  --ink-muted: #A8AFBD;
+  --line: #343947;
+  --border-strong: #80889B;
+  --cobalt: #7AB3F7;
+  --cobalt-ink: #0F141C;
+  --cobalt-soft: #1B293D;
+  --accent: #F27B6E;
+  --accent-ink: #141010;
+  --accent-soft: #381E1C;
+  --success-ink: #7AE0A3;
+  --success-bg: #153323;
+  --danger-ink: #FF9B93;
+  --danger-bg: #3B1A19;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* Base cursor rules ensure interactive affordance survives Tailwind preflight. */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-sans-ui {
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background-color: var(--ink);
+  color: var(--bg);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

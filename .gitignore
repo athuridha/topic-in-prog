@@ -1,0 +1,13 @@
+# Dependensi dan hasil build Next.js
+/node_modules
+/.next/
+/out/
+/build
+
+# Berkas lingkungan dan log
+.DS_Store
+*.pem
+npm-debug.log*
+.env*.local
+.vercel
+next-env.d.ts
